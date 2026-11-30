@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Radhimaa 🌸</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Typography for English, Bangla, and Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            bangla: ['"Hind Siliguri"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            cinema: {
+              bg: '#09070a',
+              surface: '#120e14',
+              card: '#18121b',
+              border: 'rgba(244, 114, 182, 0.16)',
+              rose: '#fb7185',
+              blush: '#fda4af',
+              gold: '#f5d0a9',
+            },
+          },
+          boxShadow: {
+            glow: '0 0 35px rgba(251, 113, 133, 0.28), 0 0 70px rgba(245, 208, 169, 0.12)',
+            heart: '0 0 40px rgba(244, 63, 94, 0.52), 0 0 80px rgba(251, 113, 133, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base dark cinema canvas & smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #09070a;
+      color: #f9f5f7;
+    }
+
+    body {
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(244, 63, 94, 0.12), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(245, 208, 169, 0.08), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(190, 24, 93, 0.13), transparent 50%),
+        #09070a;
+    }
+
+    /* Subtle cinema grain pattern */
+    .cinema-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg) scale(0.75);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(48vh) translateX(20px) rotate(12deg) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-15vh) translateX(-18px) rotate(-14deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-float-particle {
+      animation: floatUp var(--duration, 7s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .animate-heart-pulse {
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+
+    .animate-reveal {
+      animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d090f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(251, 113, 133, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(251, 113, 133, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased text-rose-50 selection:bg-rose-500/30 selection:text-rose-100">
+  <!-- Ambient Floating Petals & Hearts -->
+  <div id="ambientParticles" class="pointer-events-none fixed inset-0 z-20 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Non-blocking Status Toast -->
+  <div
+    id="statusBanner"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-full border border-rose-300/30 bg-cinema-surface/95 px-5 py-2.5 text-sm text-rose-100 shadow-glow backdrop-blur-md transition-all duration-300"
+  ></div>
+
+  <!-- =========================================================
+       1. HEART GATE ENTRY SCREEN
+       ========================================================= -->
+  <section
+    id="heartGate"
+    class="relative z-30 flex min-h-screen w-full flex-col items-center justify-center px-5 py-12 text-center cinema-grain"
+  >
+    <!-- Soft spotlight halo -->
+    <div
+      class="pointer-events-none absolute h-80 w-80 rounded-full bg-rose-500/15 blur-3xl sm:h-96 sm:w-96"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 flex max-w-xl flex-col items-center space-y-7">
+      <span class="inline-flex items-center gap-2 rounded-full border border-rose-300/20 bg-white/5 px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-cinema-gold backdrop-blur-sm">
+        A Birthday Keepsake
+      </span>
+
+      <h1 class="font-display text-4xl font-semibold tracking-wide text-white sm:text-6xl">
+        Happy Birthday
+      </h1>
+
+      <p class="max-w-md text-sm leading-relaxed text-rose-100/75 sm:text-base">
+        A quiet cinema of words, warmth, and cherished feelings made just for your special day. Tap the heart below to open your gift.
+      </p>
+
+      <!-- Heart Button + "Radhimaa 🌸" right beside the heart button -->
+      <div class="mt-2 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
+        <button
+          id="enterHeartBtn"
+          type="button"
+          aria-label="Enter birthday gift for Radhimaa"
+          class="group relative flex h-24 w-24 items-center justify-center rounded-full border border-rose-300/40 bg-gradient-to-br from-rose-500/30 via-pink-600/25 to-amber-400/20 shadow-heart backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-rose-200/70 active:scale-95 focus:outline-none focus:ring-2 focus:ring-rose-400/60 sm:h-28 sm:w-28"
+        >
+          <span class="absolute inset-0 rounded-full bg-rose-500/20 blur-xl transition-opacity duration-300 group-hover:opacity-100"></span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="animate-heart-pulse relative h-11 w-11 text-rose-400 drop-shadow-[0_0_12px_rgba(251,113,133,0.85)] transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12"
+          >
+            <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+          </svg>
+        </button>
+
+        <div class="flex flex-col items-center sm:items-start">
+          <span class="text-xs uppercase tracking-[0.22em] text-rose-200/60">Tap Heart To Enter</span>
+          <span class="mt-1 font-display text-3xl font-semibold tracking-wide text-cinema-gold drop-shadow-[0_0_16px_rgba(245,208,169,0.3)] sm:text-4xl">
+            Radhimaa 🌸
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN BIRTHDAY GIFT EXPERIENCE
+       ========================================================= -->
+  <main id="mainExperience" class="relative z-10 hidden min-h-screen w-full pb-20 cinema-grain">
+    <!-- Top Header & Warm Birthday Greeting -->
+    <header class="mx-auto max-w-5xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-rose-300/15 pb-6">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-rose-300/30 bg-rose-500/15 text-lg shadow-glow">
+            🌸
+          </span>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-rose-200/65">Birthday Edition</p>
+            <h2 class="font-display text-2xl font-semibold text-white sm:text-3xl">
+              For Radhimaa 🌸
+            </h2>
+          </div>
+        </div>
+
+        <button
+          id="lockGateBtn"
+          type="button"
+          class="rounded-full border border-rose-300/20 bg-white/5 px-4 py-2 text-xs font-medium tracking-wider text-rose-100/80 transition hover:border-rose-300/40 hover:bg-white/10 hover:text-white"
+        >
+          ♥ Heart Gate
+        </button>
+      </div>
+
+      <!-- Greeting Banner -->
+      <div class="mt-8 rounded-3xl border border-rose-300/20 bg-gradient-to-br from-cinema-card/95 via-cinema-surface/95 to-[#1c101c]/95 p-6 shadow-glow sm:p-10">
+        <p class="text-xs uppercase tracking-[0.25em] text-cinema-gold">Warmest Birthday Wishes</p>
+        <h1 class="mt-3 font-display text-3xl font-semibold leading-tight text-white sm:text-5xl">
+          Happy Birthday, Radhimaa 🌸
+        </h1>
+        <p class="mt-4 max-w-3xl text-sm leading-relaxed text-rose-100/80 sm:text-base sm:leading-loose">
+          May your days be soft with light, your heart calm with joy, and every year ahead bring gentle moments that stay with you long after they pass. Here is a quiet space of spoken word and poetry kept for you.
+        </p>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         2. SPOKEN-WORD VIDEO SECTION (GOOGLE DRIVE + LOCAL UPLOAD)
+         ========================================================= -->
+    <section aria-labelledby="videoSectionTitle" class="mx-auto mt-6 max-w-5xl px-4 sm:px-6">
+      <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs uppercase tracking-[0.24em] text-rose-300/75">Spoken Word Cinema</p>
+          <h2 id="videoSectionTitle" class="mt-1 font-display text-2xl font-semibold text-white sm:text-4xl">
+            In My Heart, Forever
+          </h2>
+        </div>
+
+        <!-- Optional Local Video File Override -->
+        <label
+          for="videoFileInput"
+          class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-rose-300/30 bg-rose-500/15 px-4 py-2.5 text-xs font-medium tracking-wide text-rose-100 transition hover:border-rose-300/60 hover:bg-rose-500/25 sm:text-sm"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4
